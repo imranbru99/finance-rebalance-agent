@@ -4,6 +4,17 @@ Basis Desk is a personal finance worksheet. A person sets a target mix for cash,
 
 This is a worksheet. It is not personalized investment, tax, or legal advice.
 
+Website: https://imrandev.bd
+
+## Features
+
+- **Enter the target.** Cash, bonds, equities, and other are stored as basis points. The server rejects a mix that does not sum to 10000.
+- **Enter holdings in cents.** You type dollars. The database stores cents. Several holdings can share a class. The class total is what drift uses.
+- **Measure drift.** Current basis points come from an integer split of 10000 across the class totals. Drift equals current basis points minus target basis points.
+- **Draft lines outside tolerance.** The default band is 100 basis points. A class inside that band is skipped. Each remaining line is a buy or sell of the cents needed to reach the target slice.
+- **Accept or dismiss.** The status becomes accepted or dismissed. Holding rows stay as you typed them. Nothing is sent to a broker.
+- **Queue the same work.** An administrator can enqueue REBALANCE for one worksheet or for every worksheet. npm run jobs runs the same processor.
+
 ## Requirements
 
 - Node.js 20 or newer
